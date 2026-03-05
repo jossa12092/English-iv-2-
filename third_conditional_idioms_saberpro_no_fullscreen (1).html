@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Third Conditional + Idioms (Saber Pro / ICFES) - Secure</title>
+<style>
+  :root {
+    --green:#40B070;
+    --orange:#F09010;
+    --text:#e5e7eb;
+    --muted:#cbd5e1;
+    --danger:#ef4444;
+  }
+  html,body{height:100%; margin:0; overflow:hidden; background:
+      radial-gradient(1200px 600px at 20% 10%, rgba(64,176,112,.22), transparent 60%),
+      radial-gradient(1000px 700px at 90% 30%, rgba(240,144,16,.18), transparent 55%),
+      linear-gradient(180deg, #0b1220, #050814);
+    color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;}
+  .wrap{min-height:100%; display:flex; align-items:center; justify-content:center; padding:14px; box-sizing:border-box;}
+  .app{width:min(1180px, 100%);}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .badge{background:linear-gradient(90deg, rgba(64,176,112,.35), rgba(240,144,16,.30)); border:1px solid rgba(255,255,255,.10);
+         padding:6px 10px; border-radius:999px; font-weight:700; letter-spacing:.2px;}
+  .status{font-size:12px; color:var(--muted);}
+  .stage{position:relative; height:min(860px, 84vh); background:linear-gradient(180deg, rgba(17,24,39,.82), rgba(17,24,39,.55));
+          border:1px solid rgba(255,255,255,.10); border-radius:18px; overflow:hidden; box-shadow: 0 22px 60px rgba(0,0,0,.45);}
+  .stageInner{position:relative; width:100%; height:100%;}
+
+  canvas{display:block; width:100%; height:100%; aspect-ratio:auto; background: linear-gradient(135deg, rgba(64,176,112,.12), rgba(240,144,16,.08));}
+  .ui{position:absolute; inset:0; pointer-events:auto; padding:16px; box-sizing:border-box; display:none; overflow:auto;}
+  .ui .card{max-height:none;}
+  #uiIdioms .card, #uiQuiz .card, #uiResults .card, #uiInfo .card, #uiCode .card{overflow:visible;}
+  #uiIdioms{padding-bottom:28px;}
+  .ui.active{display:block;}
+  .card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:14px;}
+  .h1{font-size:22px; font-weight:900; margin:0 0 6px 0;}
+  .p{margin:0 0 10px 0; color:var(--muted); line-height:1.35;}
+  .row{display:flex; gap:12px; flex-wrap:wrap;}
+  .col{flex:1 1 260px; min-width:240px;}
+  label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px;}
+  input[type="password"]{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25); color:var(--text); outline:none;}
+  button{cursor:pointer; border:0; border-radius:14px; padding:12px 14px; font-weight:800;}
+  .btnPrimary{background:linear-gradient(90deg, var(--green), var(--orange)); color:#0b1220;}
+  .btnGhost{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:var(--text);}
+  .btnDanger{background:rgba(239,68,68,.16); border:1px solid rgba(239,68,68,.35); color:#fecaca;}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+  .small{font-size:12px; color:var(--muted); white-space:pre-wrap;}
+  .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+  @media (max-width: 720px) {
+    .stage{height:92vh;}
+    .grid2{grid-template-columns: 1fr;}
+  }
+  .qbox{margin-top:10px;}
+  .qTitle{font-weight:900; font-size:16px; margin:0 0 8px;}
+  .context{white-space:pre-wrap; background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.10); border-radius:12px; padding:10px; margin:8px 0; color:var(--text);}
+  .opt{display:flex; align-items:flex-start; gap:10px; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.10);
+        background:rgba(255,255,255,.05); margin:8px 0;}
+  .opt.locked{opacity:.65;}
+  .opt input{margin-top:3px;}
+  .pill{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px;
+        background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.10); font-size:12px; color:var(--muted);}
+  select{width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25); color:var(--text); outline:none;}
+
+  select{appearance:auto;}
+  select, option, optgroup{
+    color:#111827 !important;
+    background:#ffffff !important;
+  }
+  select{
+    border:1px solid rgba(255,255,255,.20);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+  }
+
+  .lockscreen{position:absolute; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; padding:18px; box-sizing:border-box;}
+  .lockscreen.active{display:flex;}
+  .lockcard{max-width:720px; width:100%; background:rgba(17,24,39,.92); border:1px solid rgba(239,68,68,.35); border-radius:18px; padding:16px;}
+  .warn{color:#fecaca;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge">Third Conditional • Idioms • Saber Pro</div>
+        <div class="status" id="statusLine">Secure mode: preparing…</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="pill" id="timerPill">Time: --:--</div>
+        <div class="pill" id="pillMeta">Not started</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="cv" width="1280" height="720"></canvas>
+
+      <div class="ui active" id="uiCode">
+        <div class="card" style="margin-top:42px;">
+          <p class="h1">Access Code</p>
+          <p class="p">Enter the code to start. If you leave the tab/window during the exam, the current question is counted as wrong and the test will lock.</p>
+          <div class="row">
+            <div class="col">
+              <label>Code</label>
+              <input id="codeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code"/>
+              <div class="toolbar">
+                <button class="btnPrimary" id="btnUnlock">Enter</button>
+                <button class="btnGhost" id="btnHelp">How it works</button>
+              </div>
+              <p class="small">Tip: use Chrome/Edge. Keep only one tab open.</p>
+            </div>
+            <div class="col">
+              <div class="card" style="background:rgba(64,176,112,.08); border-color:rgba(64,176,112,.22)">
+                <p class="h1" style="font-size:16px; margin-bottom:8px;">What you will do</p>
+                <p class="p">1) Idioms matching (dropdown) • 2) Third Conditional exam (30 random questions from a bank of 80).</p>
+                <div class="pill">One answer only</div>
+                <div class="pill">Auto-score 1.0–5.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui" id="uiInfo">
+        <div class="card" style="margin-top:42px;">
+          <p class="h1">Instructions</p>
+          <p class="p">
+            • Press <b>Start</b> to begin.<br/>
+            • During the exam, if you change tab, open another window, or move the window to the background, the system will lock and the current question will be counted as wrong.<br/>
+            • In questions with <b>matching</b>, choose the correct letter from the dropdown for each line.<br/>
+            • In multiple-choice, once you confirm, your answer is saved and you move on.
+          </p>
+          <div class="toolbar">
+            <button class="btnPrimary" id="btnGoFull">Start</button>
+            <button class="btnGhost" id="btnBackCode">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui" id="uiIdioms">
+        <div class="card" style="margin-top:42px;">
+          <div class="row" style="align-items:center; justify-content:space-between; margin-top:18px;">
+            <div>
+              <p class="h1">Idioms Matching (dropdown)</p>
+              <p class="p">Match each idiom with its meaning in English. Idiom (left) → meaning (right).</p>
+            </div>
+            <div class="pill" id="idiomScorePill">Not graded</div>
+          </div>
+
+          <div class="grid2" id="idiomGrid"></div>
+
+          <div class="toolbar">
+            <button class="btnPrimary" id="btnGradeIdioms">Check</button>
+            <button class="btnGhost" id="btnResetIdioms">Reset</button>
+            <button class="btnGhost" id="btnNextIdioms" disabled>Next Question</button>
+            <button class="btnPrimary" id="btnStartExam">Start Exam (30 random)</button>
+          </div>
+          <p class="small">Note: Idioms score is practice. The official grade is the Third Conditional exam.</p>
+        </div>
+      </div>
+
+      <div class="ui" id="uiQuiz">
+        <div class="card" style="margin-top:42px;">
+          <div class="row" style="align-items:center; justify-content:space-between;">
+            <div class="pill" id="quizPill">Question</div>
+            <div class="pill" id="securityPill">Security: OK</div>
+          </div>
+
+          <div class="qbox" id="qbox"></div>
+
+          <div class="toolbar">
+            <button class="btnPrimary" id="btnConfirm">Confirm answer</button>
+            <button class="btnGhost" id="btnNext">Next</button>
+          </div>
+          <p class="small">Once confirmed, your answer is locked.</p>
+        </div>
+      </div>
+
+      <div class="ui" id="uiResults">
+        <div class="card" style="margin-top:42px;">
+          <p class="h1">Results</p>
+          <div class="row">
+            <div class="col">
+              <div class="card" style="background:rgba(240,144,16,.08); border-color:rgba(240,144,16,.24)">
+                <p class="h1" style="font-size:18px; margin:0 0 6px;">Final Grade</p>
+                <p class="p" id="finalGrade" style="font-size:22px; font-weight:900; color:var(--text); margin:0;"></p>
+                <p class="small" id="finalMeta"></p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card">
+                <p class="h1" style="font-size:16px; margin-bottom:8px;">Security Log</p>
+                <div class="small" id="securityLog">No incidents.</div>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btnPrimary" id="btnRestart">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="lockscreen" id="lockscreen">
+        <div class="lockcard">
+          <p class="h1 warn">Activity blocked</p>
+          <p class="p warn" id="lockReason">Security policy triggered.</p>
+          <p class="small">Re-enter the access code to continue. The question where the user left the activity is already counted as incorrect.</p>
+          <label>Access code</label>
+          <input id="resumeCodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter code to continue"/>
+          <div class="toolbar">
+            <button class="btnPrimary" id="btnResumeExam">Continue exam</button>
+            <button class="btnGhost" id="btnRestartFromLock">Restart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<script>
+const DATA = {"idioms": [{"idiom": "Hold your horses", "meaning": "Wait and be patient; slow down."}, {"idiom": "Out of sight, out of mind", "meaning": "If you don’t see someone/something, you may forget it."}, {"idiom": "Cut to the chase", "meaning": "Get to the main point quickly."}, {"idiom": "Hand to God", "meaning": "I swear it’s true (a strong promise)."}, {"idiom": "Make yourself at home", "meaning": "Relax and behave comfortably in my home."}, {"idiom": "You are in hot water", "meaning": "You are in trouble."}, {"idiom": "I am on cloud nine", "meaning": "I’m extremely happy."}, {"idiom": "Miss the boat", "meaning": "Be too late and miss an opportunity."}, {"idiom": "What’s the catch?", "meaning": "What’s the hidden problem or condition?"}, {"idiom": "Now we’re even", "meaning": "We are equal; no one owes anything now."}, {"idiom": "Easy come, easy go", "meaning": "Money/things gained easily can be lost easily."}, {"idiom": "The apple doesn’t fall far from the tree", "meaning": "Children are often like their parents."}, {"idiom": "The early bird catches the worm", "meaning": "People who act early have an advantage."}, {"idiom": "Piece of cake", "meaning": "Very easy."}, {"idiom": "Speak of the devil", "meaning": "Someone appears right after being mentioned."}, {"idiom": "No pain, no gain", "meaning": "Effort and discomfort are necessary for success."}], "questionBank": [{"type": "mcq", "stem": "Choose the correct third conditional sentence:\n\nDavid forgot his umbrella and got wet.", "options": ["If David took his umbrella, he won’t get wet.", "If David had taken his umbrella, he wouldn’t have gotten wet.", "If David has taken his umbrella, he didn’t get wet.", "If David would take his umbrella, he wouldn’t get wet."], "answer": 1, "rationale": "Third conditional = If + past perfect, would(n’t) have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete the sentence:\n\nIf she ____ earlier, she ____ the bus.", "options": ["left / would catch", "had left / would have caught", "would leave / caught", "has left / would have catch"], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Which option has the correct form?\n\nIf they had studied, they ____ the exam.", "options": ["pass", "would pass", "would have passed", "will have passed"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Third conditional is mainly used to talk about…", "options": ["future plans", "general truths", "past unreal situations and results", "habits in the past"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the best completion:\n\nIf I had known about the traffic, I ____ another route.", "options": ["take", "took", "would take", "would have taken"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nLaura arrived late to the interview because she overslept.", "options": ["If Laura had oversleep, Laura would arrive.", "If Laura would have oversleep, Laura had arrive.", "If Laura had oversleep, Laura would have arriveed.", "If Laura had oversleep, Laura would have arrive."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nLaura arrived late to the interview because she overslept.", "options": ["If Laura had oversleep, Laura will arrive.", "If Laura had oversleep, Laura would have avoided the problem.", "If Laura oversleep, Laura avoided the problem.", "If Laura had oversleep, Laura would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nCarlos failed the quiz because he didn’t review the notes.", "options": ["If Carlos had review, Carlos would fail.", "If Carlos would have review, Carlos had fail.", "If Carlos had review, Carlos would have failed.", "If Carlos had review, Carlos would have fail."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nCarlos failed the quiz because he didn’t review the notes.", "options": ["If Carlos had review, Carlos will fail.", "If Carlos had review, Carlos would have avoided the problem.", "If Carlos review, Carlos avoided the problem.", "If Carlos had review, Carlos would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nAna missed the bus because she didn’t leave early.", "options": ["If Ana had leave early, Ana would miss.", "If Ana would have leave early, Ana had miss.", "If Ana had leave early, Ana would have missed.", "If Ana had leave early, Ana would have miss."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nAna missed the bus because she didn’t leave early.", "options": ["If Ana had leave early, Ana will miss.", "If Ana had leave early, Ana would have avoided the problem.", "If Ana leave early, Ana avoided the problem.", "If Ana had leave early, Ana would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nTom got sunburnt because he didn’t use sunscreen.", "options": ["If Tom had use sunscreen, Tom would get sunburnt.", "If Tom would have use sunscreen, Tom had get sunburnt.", "If Tom had use sunscreen, Tom would have get sunburnted.", "If Tom had use sunscreen, Tom would have get sunburnt."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nTom got sunburnt because he didn’t use sunscreen.", "options": ["If Tom had use sunscreen, Tom will get sunburnt.", "If Tom had use sunscreen, Tom would have avoided the problem.", "If Tom use sunscreen, Tom avoided the problem.", "If Tom had use sunscreen, Tom would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nSara lost her files because she didn’t save her work.", "options": ["If Sara had save her work, Sara would lose files.", "If Sara would have save her work, Sara had lose files.", "If Sara had save her work, Sara would have lose filesed.", "If Sara had save her work, Sara would have lose files."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nSara lost her files because she didn’t save her work.", "options": ["If Sara had save her work, Sara will lose files.", "If Sara had save her work, Sara would have avoided the problem.", "If Sara save her work, Sara avoided the problem.", "If Sara had save her work, Sara would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nMiguel got a fine because he parked in the wrong place.", "options": ["If Miguel had park correctly, Miguel would get a fine.", "If Miguel would have park correctly, Miguel had get a fine.", "If Miguel had park correctly, Miguel would have get a fineed.", "If Miguel had park correctly, Miguel would have get a fine."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nMiguel got a fine because he parked in the wrong place.", "options": ["If Miguel had park correctly, Miguel will get a fine.", "If Miguel had park correctly, Miguel would have avoided the problem.", "If Miguel park correctly, Miguel avoided the problem.", "If Miguel had park correctly, Miguel would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nValeria felt sick because she ate street food.", "options": ["If Valeria had eat street food, Valeria would feel sick.", "If Valeria would have eat street food, Valeria had feel sick.", "If Valeria had eat street food, Valeria would have feel sicked.", "If Valeria had eat street food, Valeria would have feel sick."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nValeria felt sick because she ate street food.", "options": ["If Valeria had eat street food, Valeria will feel sick.", "If Valeria had eat street food, Valeria would have avoided the problem.", "If Valeria eat street food, Valeria avoided the problem.", "If Valeria had eat street food, Valeria would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nJuan forgot the meeting because he didn’t check his calendar.", "options": ["If Juan had check his calendar, Juan would forget the meeting.", "If Juan would have check his calendar, Juan had forget the meeting.", "If Juan had check his calendar, Juan would have forget the meetinged.", "If Juan had check his calendar, Juan would have forget the meeting."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nJuan forgot the meeting because he didn’t check his calendar.", "options": ["If Juan had check his calendar, Juan will forget the meeting.", "If Juan had check his calendar, Juan would have avoided the problem.", "If Juan check his calendar, Juan avoided the problem.", "If Juan had check his calendar, Juan would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nDiana was tired because she stayed up late.", "options": ["If Diana had go to bed early, Diana would be tired.", "If Diana would have go to bed early, Diana had be tired.", "If Diana had go to bed early, Diana would have be tireded.", "If Diana had go to bed early, Diana would have be tired."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nDiana was tired because she stayed up late.", "options": ["If Diana had go to bed early, Diana will be tired.", "If Diana had go to bed early, Diana would have avoided the problem.", "If Diana go to bed early, Diana avoided the problem.", "If Diana had go to bed early, Diana would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nAndrés got lost because he didn’t use GPS.", "options": ["If Andrés had use GPS, Andrés would get lost.", "If Andrés would have use GPS, Andrés had get lost.", "If Andrés had use GPS, Andrés would have get losted.", "If Andrés had use GPS, Andrés would have get lost."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nAndrés got lost because he didn’t use GPS.", "options": ["If Andrés had use GPS, Andrés will get lost.", "If Andrés had use GPS, Andrés would have avoided the problem.", "If Andrés use GPS, Andrés avoided the problem.", "If Andrés had use GPS, Andrés would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nPaula missed the deadline because she started too late.", "options": ["If Paula had start earlier, Paula would miss the deadline.", "If Paula would have start earlier, Paula had miss the deadline.", "If Paula had start earlier, Paula would have miss the deadlineed.", "If Paula had start earlier, Paula would have miss the deadline."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nPaula missed the deadline because she started too late.", "options": ["If Paula had start earlier, Paula will miss the deadline.", "If Paula had start earlier, Paula would have avoided the problem.", "If Paula start earlier, Paula avoided the problem.", "If Paula had start earlier, Paula would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nSofía broke her phone because she dropped it.", "options": ["If Sofía had be careful, Sofía would break her phone.", "If Sofía would have be careful, Sofía had break her phone.", "If Sofía had be careful, Sofía would have break her phoneed.", "If Sofía had be careful, Sofía would have break her phone."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nSofía broke her phone because she dropped it.", "options": ["If Sofía had be careful, Sofía will break her phone.", "If Sofía had be careful, Sofía would have avoided the problem.", "If Sofía be careful, Sofía avoided the problem.", "If Sofía had be careful, Sofía would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nFelipe didn’t pass the course because he skipped classes.", "options": ["If Felipe had attend classes, Felipe would not pass.", "If Felipe would have attend classes, Felipe had not pass.", "If Felipe had attend classes, Felipe would have not passed.", "If Felipe had attend classes, Felipe would have not pass."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nFelipe didn’t pass the course because he skipped classes.", "options": ["If Felipe had attend classes, Felipe will not pass.", "If Felipe had attend classes, Felipe would have avoided the problem.", "If Felipe attend classes, Felipe avoided the problem.", "If Felipe had attend classes, Felipe would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nCamila didn’t get the job because she didn’t prepare answers.", "options": ["If Camila had prepare answers, Camila would not get the job.", "If Camila would have prepare answers, Camila had not get the job.", "If Camila had prepare answers, Camila would have not get the jobed.", "If Camila had prepare answers, Camila would have not get the job."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nCamila didn’t get the job because she didn’t prepare answers.", "options": ["If Camila had prepare answers, Camila will not get the job.", "If Camila had prepare answers, Camila would have avoided the problem.", "If Camila prepare answers, Camila avoided the problem.", "If Camila had prepare answers, Camila would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nNicolás missed the concert because he didn’t buy tickets in time.", "options": ["If Nicolás had buy tickets earlier, Nicolás would miss the concert.", "If Nicolás would have buy tickets earlier, Nicolás had miss the concert.", "If Nicolás had buy tickets earlier, Nicolás would have miss the concerted.", "If Nicolás had buy tickets earlier, Nicolás would have miss the concert."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nNicolás missed the concert because he didn’t buy tickets in time.", "options": ["If Nicolás had buy tickets earlier, Nicolás will miss the concert.", "If Nicolás had buy tickets earlier, Nicolás would have avoided the problem.", "If Nicolás buy tickets earlier, Nicolás avoided the problem.", "If Nicolás had buy tickets earlier, Nicolás would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Read the situation and choose the best third conditional sentence:\n\nMaría didn’t catch the train because she stopped for coffee.", "options": ["If María had not stop for coffee, María would not catch the train.", "If María would have not stop for coffee, María had not catch the train.", "If María had not stop for coffee, María would have not catch the trained.", "If María had not stop for coffee, María would have not catch the train."], "answer": 3, "rationale": "Correct: If + past perfect, would have + past participle.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that expresses regret about the past:\n\nMaría didn’t catch the train because she stopped for coffee.", "options": ["If María had not stop for coffee, María will not catch the train.", "If María had not stop for coffee, María would have avoided the problem.", "If María not stop for coffee, María avoided the problem.", "If María had not stop for coffee, María would avoid the problem."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "dialogue", "context": "A: I didn’t bring my charger.\nB: My phone died during the trip.", "stem": "What should B say using the third conditional?", "options": ["If you bring your charger, your phone won’t die.", "If you had brought your charger, your phone wouldn’t have died.", "If you brought your charger, your phone didn’t die.", "If you would bring your charger, your phone wouldn’t die."], "answer": 1, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: I didn’t read the instructions.\nB: I answered the wrong section.", "stem": "Choose the best response for B:", "options": ["If I had read the instructions, I wouldn’t have answered the wrong section.", "If I read the instructions, I wouldn’t answer the wrong section.", "If I had read the instructions, I won’t answer the wrong section.", "If I would read the instructions, I wouldn’t have answered the wrong section."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: We didn’t book a table.\nB: The restaurant was full.", "stem": "B wants to show a past unreal condition. What does B say?", "options": ["If we had booked a table, we would have gotten a seat.", "If we book a table, we got a seat.", "If we had book a table, we would got a seat.", "If we would have booked a table, we had gotten a seat."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: I didn’t set an alarm.\nB: I missed the early class.", "stem": "Best third conditional sentence:", "options": ["If I set an alarm, I wouldn’t miss the class.", "If I had set an alarm, I wouldn’t have missed the class.", "If I have set an alarm, I didn’t miss the class.", "If I would set an alarm, I wouldn’t have missed the class."], "answer": 1, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: You didn’t back up your laptop.\nB: You lost your project file.", "stem": "Which sentence fits?", "options": ["If you had backed up your laptop, you wouldn’t have lost your project file.", "If you backed up your laptop, you won’t lose your file.", "If you would back up your laptop, you didn’t lose your file.", "If you had back up your laptop, you wouldn’t lost your file."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "mcq", "stem": "Choose the sentence with NO grammar mistake:", "options": ["If I would have known, I would have told you.", "If I had known, I would have told you.", "If I had knew, I would have told you.", "If I have known, I would have tell you."], "answer": 1, "rationale": "Correct is: If I had known, I would have told you.", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Which part needs correction?\n\nIf she had studied, she would passed the test.", "options": ["If", "had studied", "would passed", "the test"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the correct option:\n\nIf they ____ earlier, they would have arrived on time.", "options": ["leave", "left", "had left", "would leave"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete:\n\nIf you had told me, I ____ you.", "options": ["help", "helped", "would help", "would have helped"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "match", "stem": "Match each situation with the best third conditional sentence.", "left": ["1) I didn’t charge my headphones. (Result: no music)", "2) He didn’t save the document. (Result: he lost it)", "3) We didn’t check the address. (Result: we went to the wrong place)"], "options": ["A) If he had saved the document, he wouldn’t have lost it.", "B) If we had checked the address, we wouldn’t have gone to the wrong place.", "C) If I had charged my headphones, I would have listened to music."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match the regret with the correct sentence.", "left": ["1) She didn’t take a taxi. (She arrived late)", "2) They didn’t practice. (They lost the match)", "3) I didn’t bring cash. (I couldn’t pay)"], "options": ["A) If they had practiced, they wouldn’t have lost the match.", "B) If I had brought cash, I would have been able to pay.", "C) If she had taken a taxi, she wouldn’t have arrived late."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each cause to the best third conditional result.", "left": ["1) He forgot the password. (He couldn’t log in)", "2) We didn’t reserve seats. (We sat far away)", "3) I didn’t read the email. (I missed the update)"], "options": ["A) If we had reserved seats, we wouldn’t have sat far away.", "B) If I had read the email, I wouldn’t have missed the update.", "C) If he had remembered the password, he would have been able to log in."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each situation with the correct sentence.", "left": ["1) She didn’t wear a coat. (She got cold)", "2) I didn’t check the file. (I sent the wrong version)", "3) They didn’t buy tickets. (They missed the show)"], "options": ["A) If they had bought tickets, they wouldn’t have missed the show.", "B) If she had worn a coat, she wouldn’t have gotten cold.", "C) If I had checked the file, I wouldn’t have sent the wrong version."], "answer": {"0": "B", "1": "C", "2": "A"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match the situations to the best third conditional sentences.", "left": ["1) He didn’t study vocabulary. (He struggled in the test)", "2) We didn’t leave early. (We got stuck in traffic)", "3) I didn’t ask for help. (I made more mistakes)"], "options": ["A) If we had left early, we wouldn’t have gotten stuck in traffic.", "B) If I had asked for help, I wouldn’t have made so many mistakes.", "C) If he had studied vocabulary, he wouldn’t have struggled in the test."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each problem to the best third conditional sentence.", "left": ["1) I didn’t set reminders. (I forgot the task)", "2) She didn’t proofread. (She sent typos)", "3) They didn’t wear helmets. (They got injured)"], "options": ["A) If she had proofread, she wouldn’t have sent typos.", "B) If they had worn helmets, they wouldn’t have gotten injured.", "C) If I had set reminders, I wouldn’t have forgotten the task."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each cause with the best sentence.", "left": ["1) He didn’t bring his ID. (He couldn’t enter)", "2) We didn’t compare prices. (We paid more)", "3) I didn’t sleep well. (I couldn’t focus)"], "options": ["A) If he had brought his ID, he would have been able to enter.", "B) If I had slept well, I would have been able to focus.", "C) If we had compared prices, we wouldn’t have paid so much."], "answer": {"0": "A", "1": "C", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match the sentences (regret about the past).", "left": ["1) I didn’t download the file. (I couldn’t open it offline)", "2) She didn’t listen. (She misunderstood)", "3) They didn’t warm up. (They got cramps)"], "options": ["A) If she had listened, she wouldn’t have misunderstood.", "B) If I had downloaded the file, I would have been able to open it offline.", "C) If they had warmed up, they wouldn’t have gotten cramps."], "answer": {"0": "B", "1": "A", "2": "C"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each action to the best third conditional result.", "left": ["1) We didn’t lock the door. (Someone entered)", "2) He didn’t update the app. (It crashed)", "3) I didn’t check the schedule. (I missed the class)"], "options": ["A) If he had updated the app, it wouldn’t have crashed.", "B) If I had checked the schedule, I wouldn’t have missed the class.", "C) If we had locked the door, someone wouldn’t have entered."], "answer": {"0": "C", "1": "A", "2": "B"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "match", "stem": "Match each situation with the correct sentence.", "left": ["1) She didn’t bring water. (She felt dizzy)", "2) They didn’t ask directions. (They got lost)", "3) I didn’t charge the power bank. (My phone died)"], "options": ["A) If I had charged the power bank, my phone wouldn’t have died.", "B) If they had asked for directions, they wouldn’t have gotten lost.", "C) If she had brought water, she wouldn’t have felt dizzy."], "answer": {"0": "C", "1": "B", "2": "A"}, "rationale": "", "level": "A2", "skill": "Matching"}, {"type": "mcq", "stem": "Choose the correct option:\n\nIf I had known the exam was today, I ____ more yesterday.", "options": ["study", "studied", "would study", "would have studied"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete:\n\nIf they had taken the earlier flight, they ____ on time.", "options": ["arrive", "arrived", "would arrive", "would have arrived"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the best sentence:\n\nWe didn’t bring an umbrella, so we got wet.", "options": ["If we brought an umbrella, we wouldn’t get wet.", "If we had brought an umbrella, we wouldn’t have gotten wet.", "If we have brought an umbrella, we didn’t get wet.", "If we would bring an umbrella, we wouldn’t have gotten wet."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the correct form:\n\nIf she ____ the map, she wouldn’t have taken the wrong street.", "options": ["checked", "had checked", "would check", "has checked"], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the best completion:\n\nIf you had called me, I ____ you at the station.", "options": ["meet", "met", "would meet", "would have met"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Which sentence is correct?", "options": ["If he had been careful, he wouldn’t broke it.", "If he had been careful, he wouldn’t have broken it.", "If he would have been careful, he wouldn’t have broken it.", "If he has been careful, he wouldn’t have broken it."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the option that best shows a past unreal result:", "options": ["If I had more time, I would travel.", "If I had had more time, I would have traveled.", "If I have more time, I will travel.", "If I would have more time, I travel."], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete:\n\nIf we had left earlier, we ____ the opening speech.", "options": ["don’t miss", "didn’t miss", "wouldn’t miss", "wouldn’t have missed"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the correct structure:", "options": ["If + past perfect, would have + past participle", "If + present, would have + infinitive", "If + past, will + infinitive", "If + future, would + infinitive"], "answer": 0, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the correct option:\n\nIf you had listened, you ____ the instructions.", "options": ["understand", "understood", "would understand", "would have understood"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "dialogue", "context": "A: I didn’t bring my student ID.\nB: They didn’t let me in.", "stem": "Best third conditional for B:", "options": ["If I brought my ID, they wouldn’t let me in.", "If I had brought my ID, they wouldn’t have let me in.", "If I have brought my ID, they didn’t let me in.", "If I would bring my ID, they wouldn’t have let me in."], "answer": 1, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: I didn’t check the weather.\nB: We got caught in the rain.", "stem": "Choose the best sentence:", "options": ["If we had checked the weather, we would have taken umbrellas.", "If we checked the weather, we will take umbrellas.", "If we had checked the weather, we take umbrellas.", "If we would have checked the weather, we had taken umbrellas."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: He didn’t read the signs.\nB: He entered the wrong room.", "stem": "What should B say?", "options": ["If he had read the signs, he wouldn’t have entered the wrong room.", "If he read the signs, he won’t enter the wrong room.", "If he had read the signs, he wouldn’t enter the wrong room.", "If he would read the signs, he wouldn’t have entered the wrong room."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: I didn’t update my CV.\nB: I didn’t get shortlisted.", "stem": "Choose the best response:", "options": ["If I had updated my CV, I would have been shortlisted.", "If I updated my CV, I would be shortlisted.", "If I had update my CV, I would have shortlisted.", "If I would have updated my CV, I had been shortlisted."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: We didn’t ask questions.\nB: We misunderstood the task.", "stem": "Best third conditional:", "options": ["If we had asked questions, we wouldn’t have misunderstood the task.", "If we asked questions, we don’t misunderstand the task.", "If we had asked questions, we wouldn’t misunderstand the task.", "If we would ask questions, we wouldn’t have misunderstood the task."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "mcq", "stem": "Choose the correct completion:\n\nIf I had saved the contact, I ____ the number now.", "options": ["know", "knew", "would know", "would have known"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete:\n\nIf she had taken notes, she ____ the key points.", "options": ["remembered", "would remember", "would have remembered", "remembers"], "answer": 2, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the best option:\n\nThey didn’t lock the bike, so it got stolen.", "options": ["If they had locked the bike, it wouldn’t have been stolen.", "If they locked the bike, it wouldn’t be stolen.", "If they would have locked the bike, it wasn’t stolen.", "If they have locked the bike, it wouldn’t have been stolen."], "answer": 0, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the correct form:\n\nIf we ____ the website earlier, we would have found the form.", "options": ["checked", "had checked", "would check", "have checked"], "answer": 1, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Complete:\n\nIf you had told me the truth, I ____ upset.", "options": ["am not", "wasn’t", "wouldn’t be", "wouldn’t have been"], "answer": 3, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "mcq", "stem": "Choose the sentence that best matches the meaning:\n\n‘It’s good that I didn’t do it, because it caused problems.’", "options": ["If I had done it, it would have caused problems.", "If I do it, it will cause problems.", "If I had done it, it will cause problems.", "If I would do it, it would have caused problems."], "answer": 0, "rationale": "", "level": "A2", "skill": "Use/Structure"}, {"type": "dialogue", "context": "A: I didn’t practice the presentation.\nB: I felt nervous on stage.", "stem": "What should B say?", "options": ["If I practiced, I wouldn’t feel nervous.", "If I had practiced, I wouldn’t have felt nervous.", "If I have practiced, I didn’t feel nervous.", "If I would practice, I wouldn’t have felt nervous."], "answer": 1, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: I didn’t bring a jacket.\nB: I got cold at night.", "stem": "Best sentence for B:", "options": ["If I had brought a jacket, I wouldn’t have gotten cold at night.", "If I brought a jacket, I wouldn’t get cold.", "If I had bring a jacket, I wouldn’t have got cold.", "If I would have brought a jacket, I had not gotten cold."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}, {"type": "dialogue", "context": "A: We didn’t read the timetable.\nB: We got on the wrong bus.", "stem": "Choose the best response for B:", "options": ["If we had read the timetable, we wouldn’t have gotten on the wrong bus.", "If we read the timetable, we won’t get on the wrong bus.", "If we had read the timetable, we wouldn’t get on the wrong bus.", "If we would read the timetable, we wouldn’t have gotten on the wrong bus."], "answer": 0, "rationale": "", "level": "A2", "skill": "Meaning in context"}]};
+const ACCESS_CODE = "2025";
+
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+
+const uiCode = document.getElementById("uiCode");
+const uiInfo = document.getElementById("uiInfo");
+const uiIdioms = document.getElementById("uiIdioms");
+const uiQuiz = document.getElementById("uiQuiz");
+const uiResults = document.getElementById("uiResults");
+const lockscreen = document.getElementById("lockscreen");
+
+const statusLine = document.getElementById("statusLine");
+const pillMeta = document.getElementById("pillMeta");
+
+function showUI(el){
+  [uiCode,uiInfo,uiIdioms,uiQuiz,uiResults].forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function setStatus(t){ statusLine.textContent = t; }
+
+function fitCanvas(){
+  const rect = cv.getBoundingClientRect();
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  cv.width = Math.round(rect.width * dpr);
+  cv.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawBackdrop();
+}
+window.addEventListener("resize", fitCanvas);
+
+function drawBackdrop(){
+  const w = cv.clientWidth, h = cv.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  ctx.globalAlpha = 0.14;
+  ctx.strokeStyle = "rgba(255,255,255,.14)";
+  ctx.lineWidth = 1;
+  const step = Math.max(22, Math.floor(Math.min(w,h)/18));
+  for(let x=0; x<w; x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y=0; y<h; y+=step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+
+  const grad = ctx.createLinearGradient(0,0,w,0);
+  grad.addColorStop(0,"rgba(64,176,112,.22)");
+  grad.addColorStop(1,"rgba(240,144,16,.18)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,w,Math.max(54, h*0.08));
+  ctx.fillStyle = "rgba(0,0,0,.25)";
+  ctx.fillRect(0,Math.max(54, h*0.08), w, 2);
+  ctx.fillStyle = "rgba(255,255,255,.70)";
+  ctx.font = "700 14px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+  ctx.fillText("Secure Canvas Assessment", 16, 30);
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.font = "600 12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+  ctx.fillText("Third Conditional • Idioms • Saber Pro style", 16, 48);
+}
+
+fitCanvas();
+setStatus("Secure mode: waiting for code");
+pillMeta.textContent = "Not started";
+
+// -------------------- Security --------------------
+let security = {
+  started:false,
+  incidents:[],
+  locked:false,
+  pendingResume:false,
+  pendingAdvance:false,
+  lastState:"code"
+};
+
+function logIncident(reason){
+  const t = new Date().toLocaleString();
+  security.incidents.push(`[${t}] ${reason}`);
+  const sp = document.getElementById("securityPill");
+  if(sp) sp.textContent = "Security: INCIDENT";
+}
+
+function lockExam(reason){
+  if(security.locked) return;
+  security.locked = true;
+  security.pendingResume = true;
+  security.lastState = app.state;
+  logIncident("LOCK: " + reason);
+  if(app.state === "quiz"){
+    forceCurrentWrong("Security violation");
+    security.pendingAdvance = true;
+    document.getElementById("lockReason").textContent = reason + " (Current question counted as wrong.)";
+  } else {
+    document.getElementById("lockReason").textContent = reason + " (Re-enter the code to continue.)";
+  }
+  const resumeInput = document.getElementById("resumeCodeInput");
+  if(resumeInput) resumeInput.value = "";
+  lockscreen.classList.add("active");
+}
+
+function isFullscreen(){ return true; }
+
+function requireFullscreenOrLock(triggerReason){ /* disabled */ }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if(!security.started) return;
+  if(document.hidden){
+    lockExam("Tab/window was sent to background (visibility change).");
+  }
+});
+
+window.addEventListener("blur", () => {
+  if(!security.started) return;
+  lockExam("Window lost focus (blur).");
+});
+
+window.addEventListener("pagehide", () => {
+  if(!security.started) return;
+  lockExam("Page was hidden or changed.");
+});
+
+document.addEventListener("mouseleave", () => {
+  if(!security.started) return;
+  if(app.state === "quiz" || app.state === "idioms") {
+    // best effort for users moving away from the exam area
+    if(!document.hasFocus()) lockExam("Pointer left and window focus was lost.");
+  }
+});
+
+// Block common actions
+document.addEventListener("contextmenu", e=>{ e.preventDefault(); });
+document.addEventListener("copy", e=>{ e.preventDefault(); });
+document.addEventListener("cut", e=>{ e.preventDefault(); });
+document.addEventListener("paste", e=>{ e.preventDefault(); });
+document.addEventListener("dragstart", e=>{ e.preventDefault(); });
+
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "PrintScreen"){
+    e.preventDefault();
+    if(security.started) lockExam("PrintScreen detected.");
+  }
+  const k = e.key.toLowerCase();
+  const ctrl = e.ctrlKey || e.metaKey;
+  const blocked = (ctrl && ["c","v","x","p","s","u","r","w","t","n"].includes(k)) ||
+                  (e.key === "F12") ||
+                  (ctrl && e.shiftKey && ["i","j","c"].includes(k)) ||
+                  (e.altKey && ["tab"].includes(k));
+  if(blocked){
+    e.preventDefault();
+    if(security.started) lockExam("Blocked shortcut detected.");
+  }
+});
+
+// best-effort devtools detection (not perfect)
+setInterval(()=>{
+  if(!security.started || security.locked) return;
+  if((app.state === "idioms" || app.state === "quiz") && !document.hasFocus()){
+    lockExam("Window focus check failed.");
+  }
+}, 500);
+
+let devtoolsTrip = 0;
+setInterval(()=>{
+  if(security.locked || !security.started) return;
+  const w = window.outerWidth - window.innerWidth;
+  const h = window.outerHeight - window.innerHeight;
+  if(w > 180 || h > 180){
+    devtoolsTrip++;
+    if(devtoolsTrip >= 2) lockExam("Developer tools suspected.");
+  }
+}, 900);
+
+// -------------------- App State --------------------
+const app = {
+  state:"code",
+  idioms: DATA.idioms,
+  idiomOrder: [],
+  idiomChoices: [],
+  idiomUser: {},
+  bank: DATA.questionBank,
+  selected: [],
+  idx: 0,
+  answers: {},       // key -> user answer
+  locked: {},        // key -> true
+  forcedWrong: {},   // key -> reason
+  idiomsLocked:false,
+  timer:null,
+  timeLeft:0,
+  timerMode:"none"
+};
+
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function go(state){
+  app.state = state;
+  lockscreen.classList.remove("active");
+  if(state==="code") showUI(uiCode);
+  if(state==="info") showUI(uiInfo);
+  if(state==="idioms") showUI(uiIdioms);
+  if(state==="quiz") showUI(uiQuiz);
+  if(state==="results") showUI(uiResults);
+  drawBackdrop();
+}
+
+function startSecurity(){
+  security.started = true;
+  document.getElementById("securityPill").textContent = "Security: OK";
+  setStatus("Secure mode: active");
+}
+
+function requestFullscreen(){ return Promise.resolve(); }
+
+function resetAll(){
+  clearTimer();
+  app.timerMode = "none";
+  updateTimerPill();
+  security.started = false;
+  security.incidents = [];
+  security.locked = false;
+
+  app.idiomUser = {};
+  document.getElementById("idiomScorePill").textContent = "Not graded";
+
+  app.selected = [];
+  app.idx = 0;
+  app.answers = {};
+  app.locked = {};
+  app.forcedWrong = {};
+
+  pillMeta.textContent = "Not started";
+  document.getElementById("securityLog").textContent = "No incidents.";
+  document.getElementById("finalGrade").textContent = "";
+  document.getElementById("finalMeta").textContent = "";
+
+  renderIdioms();
+  const codeInput = document.getElementById("codeInput");
+  const resumeCodeInput = document.getElementById("resumeCodeInput");
+  if(codeInput) codeInput.value = "";
+  if(resumeCodeInput) resumeCodeInput.value = "";
+  setStatus("Secure mode: waiting for code");
+  go("code");
+}
+
+function pickRandomQuestions(){
+  const indices = [...Array(app.bank.length).keys()];
+  app.selected = shuffle(indices).slice(0,30);
+  app.idx = 0;
+  pillMeta.textContent = "Exam loaded: 30 random / 80";
+}
+
+function currentQ(){
+  return app.bank[app.selected[app.idx]];
+}
+
+function forceCurrentWrong(reason){
+  const qKey = "q" + app.idx;
+  app.forcedWrong[qKey] = reason;
+  app.locked[qKey] = true;
+  app.answers[qKey] = "__FORCED_WRONG__";
+}
+
+function gradeIdioms(){
+  let correct=0;
+  for(const idx of app.idiomOrder){
+    const user = app.idiomUser["i"+idx];
+    const real = app.idioms[idx].meaning;
+    if(user && user === real) correct++;
+  }
+  app.idiomsLocked = true;
+  document.getElementById("idiomScorePill").textContent = `Score: ${correct} / ${app.idiomOrder.length}`;
+  pillMeta.textContent = `Idioms checked: ${correct}/${app.idiomOrder.length}`;
+  const grid = document.getElementById("idiomGrid");
+  const cards = Array.from(grid.children);
+  for(let i=0;i<cards.length;i+=2){
+    const leftCard = cards[i];
+    const rightCard = cards[i+1];
+    const idiomText = leftCard.querySelector(".qTitle") ? leftCard.querySelector(".qTitle").textContent.trim() : "";
+    const idx = app.idioms.findIndex(x => x.idiom === idiomText);
+    if(idx === -1) continue;
+    const real = app.idioms[idx].meaning;
+    const user = app.idiomUser["i"+idx] || "";
+    const note = document.createElement("div");
+    note.className = "small";
+    note.style.marginTop = "8px";
+    note.style.color = (user === real ? "#86efac" : "#fecaca");
+    note.textContent = user === real ? "Correct" : `Incorrect. Correct answer: ${real}`;
+    const old = rightCard.querySelector(".resultNote");
+    if(old) old.remove();
+    note.classList.add("resultNote");
+    rightCard.appendChild(note);
+    const sel = rightCard.querySelector("select");
+    if(sel) sel.disabled = true;
+  }
+
+  const nextBtn = document.getElementById("btnNextIdioms");
+  if(nextBtn) nextBtn.disabled = false;
+}
+
+function calcGrade(){
+  let correct=0, total=app.selected.length;
+  for(let i=0;i<total;i++){
+    const q = app.bank[app.selected[i]];
+    const key = "q"+i;
+    const a = app.answers[key];
+    if(a === undefined) continue;
+    if(a === "__FORCED_WRONG__") continue;
+
+    if(q.type==="mcq" || q.type==="dialogue"){
+      if(Number(a) === Number(q.answer)) correct++;
+    } else if(q.type==="match"){
+      let ok = true;
+      try{
+        const obj = JSON.parse(a);
+        for(const k in q.answer){
+          if(obj[k] !== q.answer[k]){ ok = false; break; }
+        }
+      } catch(e){ ok = false; }
+      if(ok) correct++;
+    }
+  }
+  const percent = total ? (correct/total) : 0;
+  const grade = 1 + 4*percent;
+  return {correct,total,percent,grade: Math.round(grade*10)/10};
+}
+
+
+function formatTime(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function updateTimerPill(){
+  const tp = document.getElementById("timerPill");
+  if(!tp) return;
+  if(app.timerMode === "none"){ tp.textContent = "Time: --:--"; return; }
+  tp.textContent = `Time: ${formatTime(app.timeLeft)}`;
+}
+
+function clearTimer(){
+  if(app.timer){ clearInterval(app.timer); app.timer = null; }
+}
+
+function startIdiomsTimer(){
+  clearTimer();
+  app.timerMode = "idioms";
+  app.timeLeft = 13 * 60;
+  updateTimerPill();
+  app.timer = setInterval(()=>{
+    if(security.locked) return;
+    if(app.state !== "idioms") return;
+    if(app.timeLeft > 0){
+      app.timeLeft--;
+      updateTimerPill();
+    } else {
+      clearTimer();
+      gradeIdioms();
+      if(!isFullscreen()){
+        lockExam("Idioms timer ended while full screen was inactive.");
+        return;
+      }
+      startExamFlow();
+    }
+  }, 1000);
+}
+
+function startQuestionTimer(){
+  clearTimer();
+  app.timerMode = "quiz";
+  app.timeLeft = 2 * 60;
+  updateTimerPill();
+  app.timer = setInterval(()=>{
+    if(security.locked) return;
+    if(app.state !== "quiz") return;
+    if(app.timeLeft > 0){
+      app.timeLeft--;
+      updateTimerPill();
+    } else {
+      clearTimer();
+      const qKey = "q" + app.idx;
+      if(!app.locked[qKey]){
+        forceCurrentWrong("Time limit exceeded");
+      }
+      if(app.idx < app.selected.length - 1){
+        app.idx++;
+        renderQuestion();
+        startQuestionTimer();
+      } else {
+        finishExam();
+      }
+    }
+  }, 1000);
+}
+
+function renderIdioms(){
+  const grid = document.getElementById("idiomGrid");
+  grid.innerHTML = "";
+  const nextBtn = document.getElementById("btnNextIdioms");
+  if(nextBtn) nextBtn.disabled = true;
+  app.idiomsLocked = false;
+  app.idiomOrder = shuffle([...Array(app.idioms.length).keys()]).slice(0,10);
+  app.idiomChoices = shuffle(app.idioms.map(x=>x.meaning));
+
+  for(const idx of app.idiomOrder){
+    const item = app.idioms[idx];
+    const left = document.createElement("div");
+    left.className = "card";
+    left.innerHTML = `<div class="qTitle">${escapeHtml(item.idiom)}</div><div class="small">Select the meaning:</div>`;
+
+    const right = document.createElement("div");
+    right.className = "card";
+    const sel = document.createElement("select");
+    sel.innerHTML = `<option value="">— choose —</option>` + app.idiomChoices.map(m=>`<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join("");
+    sel.value = app.idiomUser["i"+idx] || "";
+    sel.disabled = !!app.idiomsLocked;
+    sel.addEventListener("change", ()=>{ 
+      if(app.idiomsLocked) return;
+      app.idiomUser["i"+idx] = sel.value; 
+    });
+    right.appendChild(sel);
+
+    grid.appendChild(left);
+    grid.appendChild(right);
+  }
+}
+
+function escapeHtml(s){ return (s||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+function escapeAttr(s){ return (s||"").replaceAll("&","&amp;").replaceAll('"',"&quot;"); }
+
+function renderQuestion(){
+  if(app.state !== "quiz") return;
+  const q = currentQ();
+  const box = document.getElementById("qbox");
+  box.innerHTML = "";
+
+  document.getElementById("quizPill").textContent = `Q ${app.idx+1} / ${app.selected.length} • ${q.skill}`;
+  updateTimerPill();
+  const key = "q"+app.idx;
+  const locked = !!app.locked[key];
+
+  const head = document.createElement("div");
+  head.innerHTML = `<p class="qTitle">${escapeHtml(q.stem)}</p>`;
+  box.appendChild(head);
+
+  if(q.type==="dialogue"){
+    const ctxDiv = document.createElement("div");
+    ctxDiv.className = "context";
+    ctxDiv.textContent = q.context;
+    box.appendChild(ctxDiv);
+  }
+
+  if(q.type==="mcq" || q.type==="dialogue"){
+    const groupName = "opt_"+key;
+    const saved = app.answers[key];
+
+    q.options.forEach((opt, i)=>{
+      const row = document.createElement("label");
+      row.className = "opt" + (locked ? " locked" : "");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = groupName;
+      radio.value = String(i);
+      radio.disabled = locked;
+      if(saved !== undefined && String(saved) === String(i)) radio.checked = true;
+
+      const span = document.createElement("div");
+      span.innerHTML = `<b>${String.fromCharCode(65+i)}</b>. ${escapeHtml(opt)}`;
+
+      row.appendChild(radio);
+      row.appendChild(span);
+
+      row.addEventListener("click", ()=>{
+        if(locked) return;
+        radio.checked = true;
+        app.answers[key] = String(i);
+      });
+
+      box.appendChild(row);
+    });
+  }
+
+  if(q.type==="match"){
+    const saved = app.answers[key];
+    let savedObj = null;
+    try{ if(saved) savedObj = JSON.parse(saved); } catch(e){}
+
+    const wrap = document.createElement("div");
+    wrap.className = "card";
+    wrap.style.marginTop = "10px";
+    wrap.innerHTML = `<div class="small">Choose the correct letter for each line.</div>`;
+
+    q.left.forEach((line, i)=>{
+      const lineDiv = document.createElement("div");
+      lineDiv.style.marginTop = "10px";
+      const sel = document.createElement("select");
+      const letters = q.options.map((_,k)=>String.fromCharCode(65+k));
+      sel.innerHTML = ['<option value="">— choose —</option>'].concat(letters.map(L=>`<option value="${L}">${L}</option>`)).join("");
+      sel.disabled = locked;
+      sel.value = (savedObj && savedObj[String(i)]) ? savedObj[String(i)] : "";
+      sel.addEventListener("change", ()=>{
+        const obj = savedObj || {};
+        obj[String(i)] = sel.value;
+        savedObj = obj;
+        app.answers[key] = JSON.stringify(obj);
+      });
+      lineDiv.innerHTML = `<div class="context" style="margin:6px 0;">${escapeHtml(line)}</div><div class="small">Select letter:</div>`;
+      lineDiv.appendChild(sel);
+      wrap.appendChild(lineDiv);
+    });
+
+    const optList = document.createElement("div");
+    optList.className = "context";
+    optList.style.marginTop = "10px";
+    optList.textContent = q.options.map((t,i)=>String.fromCharCode(65+i)+") "+t).join("\n");
+    wrap.appendChild(optList);
+
+    box.appendChild(wrap);
+  }
+
+  if(app.forcedWrong[key]){
+    const n = document.createElement("div");
+    n.className = "context";
+    n.style.borderColor = "rgba(239,68,68,.35)";
+    n.style.background = "rgba(239,68,68,.10)";
+    n.textContent = "This question was counted as wrong: " + app.forcedWrong[key];
+    box.appendChild(n);
+  }
+
+  document.getElementById("btnNext").disabled = (app.idx===app.selected.length-1);
+}
+
+function confirmAnswer(){
+  const q = currentQ();
+  const key = "q"+app.idx;
+  if(app.locked[key]) return;
+
+  if(q.type==="mcq" || q.type==="dialogue"){
+    if(app.answers[key] === undefined){ alert("Choose an answer first."); return; }
+  }
+  if(q.type==="match"){
+    if(!app.answers[key]){ alert("Complete the matching first."); return; }
+    try{
+      const obj = JSON.parse(app.answers[key]);
+      for(let i=0;i<q.left.length;i++){
+        if(!obj[String(i)]){ alert("Complete all lines in the matching."); return; }
+      }
+    } catch(e){
+      alert("Complete the matching correctly."); return;
+    }
+  }
+
+  app.locked[key] = true;
+  pillMeta.textContent = `Saved: Q ${app.idx+1} locked`;
+  if(app.idx < app.selected.length-1){
+    app.idx++;
+    renderQuestion();
+    startQuestionTimer();
+  } else {
+    finishExam();
+  }
+}
+
+function finishExam(){
+  clearTimer();
+  app.timerMode = "none";
+  updateTimerPill();
+  const r = calcGrade();
+  document.getElementById("finalGrade").textContent = `${r.grade.toFixed(1)} / 5.0`;
+  document.getElementById("finalMeta").textContent = `Correct: ${r.correct} / ${r.total}  •  Accuracy: ${Math.round(r.percent*100)}%`;
+  document.getElementById("securityLog").textContent = security.incidents.length ? security.incidents.join("\n") : "No incidents.";
+  go("results");
+  setStatus("Secure mode: finished");
+}
+
+function startExamFlow(){
+  pickRandomQuestions();
+  startSecurity();
+    go("quiz");
+  renderQuestion();
+  startQuestionTimer();
+}
+
+// Buttons
+document.getElementById("btnHelp").addEventListener("click", ()=>go("info"));
+document.getElementById("btnBackCode").addEventListener("click", ()=>go("code"));
+
+document.getElementById("btnUnlock").addEventListener("click", ()=>{
+  const codeInput = document.getElementById("codeInput");
+  const code = codeInput.value.trim();
+  if(code !== ACCESS_CODE){ alert("Incorrect code."); codeInput.value = ""; return; }
+  codeInput.value = "";
+  go("info");
+});
+
+document.getElementById("btnGoFull").addEventListener("click", async ()=>{
+  startSecurity();
+  renderIdioms();
+  go("idioms");
+  startIdiomsTimer();
+  pillMeta.textContent = "Practice: Idioms matching";
+  setStatus("Secure mode: active");
+});
+document.getElementById("btnGradeIdioms").addEventListener("click", ()=>{
+  gradeIdioms();
+});
+
+document.getElementById("btnNextIdioms").addEventListener("click", ()=>{ clearTimer(); startExamFlow(); });
+document.getElementById("btnResetIdioms").addEventListener("click", ()=>{
+  app.idiomUser = {};
+  app.idiomsLocked = false;
+  document.getElementById("idiomScorePill").textContent = "Not graded";
+  const nextBtn = document.getElementById("btnNextIdioms");
+  if(nextBtn) nextBtn.disabled = true;
+  renderIdioms();
+});
+
+document.getElementById("btnStartExam").addEventListener("click", ()=>{ startExamFlow(); });
+document.getElementById("btnNext").addEventListener("click", ()=>{
+  if(app.idx<app.selected.length-1){ app.idx++; renderQuestion(); startQuestionTimer(); }
+  else { finishExam(); }
+});
+document.getElementById("btnConfirm").addEventListener("click", ()=>confirmAnswer());
+
+document.getElementById("btnResumeExam").addEventListener("click", async ()=>{
+  const code = document.getElementById("resumeCodeInput").value.trim();
+  if(code !== ACCESS_CODE){ alert("Incorrect code."); return; }
+  try{ await requestFullscreen(); } catch(e){}
+  security.locked = false;
+  security.pendingResume = false;
+  lockscreen.classList.remove("active");
+  document.getElementById("resumeCodeInput").value = "";
+  if(security.lastState === "quiz"){
+    if(security.pendingAdvance){
+      if(app.idx < app.selected.length-1){
+        app.idx++;
+        security.pendingAdvance = false;
+        go("quiz");
+        renderQuestion();
+        startQuestionTimer();
+        setStatus("Secure mode: resumed after code");
+      } else {
+        security.pendingAdvance = false;
+        finishExam();
+      }
+    } else {
+      go("quiz");
+      renderQuestion();
+      startQuestionTimer();
+      setStatus("Secure mode: resumed after code");
+    }
+  } else {
+    go(security.lastState === "idioms" ? "idioms" : "quiz");
+    if(security.lastState === "idioms"){
+      startIdiomsTimer();
+    } else {
+      renderQuestion();
+      startQuestionTimer();
+    }
+    setStatus("Secure mode: resumed after code");
+  }
+});
+
+document.getElementById("btnRestart").addEventListener("click", ()=>resetAll());
+document.getElementById("btnRestartFromLock").addEventListener("click", ()=>resetAll());
+
+renderIdioms();
+</script>
+</body>
+</html>
